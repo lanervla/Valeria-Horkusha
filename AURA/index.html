@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA TERRA — Цифровий маркетплейс української парфумерної кераміки для Франції</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'linen': '#F7F3ED',         
+                        'linen-warm': '#EFE9E0',     
+                        'paper': '#FCFBF9',         
+                        'espresso': '#2A1E1B',       
+                        'clay-text': '#6A5A52',    
+                        'terracotta': '#8C4A3E',     
+                        'terracotta-dark': '#70382E',
+                        'brass': '#B8955A',        
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    },
+                    letterSpacing: {
+                        'editorial': '0.15em',
+                        'paris': '0.2em',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F7F3ED;
+            color: #2A1E1B;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .craft-border {
+            border: 1px solid rgba(184, 149, 90, 0.35);
+        }
+        .craft-border-b {
+            border-bottom: 1px solid rgba(42, 30, 27, 0.12);
+        }
+        .craft-border-t {
+            border-top: 1px solid rgba(42, 30, 27, 0.12);
+        }
+
+        .editorial-scale {
+            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .group:hover .editorial-scale {
+            transform: scale(1.04);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: 0.12s; }
+        .reveal-delay-2 { transition-delay: 0.24s; }
+        .reveal-delay-3 { transition-delay: 0.36s; }
+
+        .btn-primary {
+            background-color: #2A1E1B;
+            border: 1px solid #2A1E1B;
+            color: #F7F3ED;
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .btn-primary:hover {
+            background-color: #8C4A3E;
+            border-color: #8C4A3E;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid rgba(42, 30, 27, 0.45);
+            color: #2A1E1B;
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .btn-outline:hover {
+            background-color: #2A1E1B;
+            border-color: #2A1E1B;
+            color: #F7F3ED;
+        }
+
+        .filter-btn.active {
+            background-color: #2A1E1B;
+            color: #F7F3ED;
+            border-color: #2A1E1B;
+        }
+
+        .nav-scrolled {
+            background-color: rgba(247, 243, 237, 0.94);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(42, 30, 27, 0.1);
+            padding-top: 0.9rem !important;
+            padding-bottom: 0.9rem !important;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #EFE9E0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(140, 74, 62, 0.4);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8C4A3E;
+        }
+    </style>
+</head>
+<body>
+
+    <!--НАВІГАЦІЯ -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-500 py-5 px-6 lg:px-12">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- Логотип -->
+            <a href="#hero" class="flex flex-col items-start group">
+                <span class="font-serif text-2xl sm:text-3xl font-medium tracking-editorial text-espresso group-hover:text-terracotta transition-colors">
+                    AURA TERRA
+                </span>
+                <span class="text-[9px] uppercase tracking-paris text-terracotta -mt-1">
+                    УКРАЇНА • ФРАНЦІЯ
+                </span>
+            </a>
+
+            <!-- Desktop -->
+            <nav class="hidden lg:flex items-center space-x-8 text-[11px] uppercase tracking-editorial text-espresso/80">
+                <a href="#pro-nas" class="hover:text-terracotta transition-colors">Про маркетплейс</a>
+                <a href="#katalog" class="hover:text-terracotta transition-colors">Каталог</a>
+                <a href="#perevagy" class="hover:text-terracotta transition-colors">Переваги</a>
+                <a href="#frantsiia" class="hover:text-terracotta transition-colors">Ринок Франції та умови</a>
+                <a href="#zapyt" class="hover:text-terracotta transition-colors">Запит</a>
+            </nav>
+
+            <!-- Кошик та мобільне меню -->
+            <div class="flex items-center space-x-4">
+                <span class="hidden sm:inline-block text-[10px] uppercase tracking-editorial text-clay-text border-r border-espresso/15 pr-4">
+                    UA / FR / EN
+                </span>
+
+                <button onclick="openCart()" class="flex items-center space-x-2 text-[11px] uppercase tracking-editorial text-espresso hover:text-terracotta transition-colors p-2">
+                    <span>Кошик</span>
+                    <span id="cart-count" class="w-5 h-5 flex items-center justify-center border border-terracotta/50 text-[10px] text-terracotta font-medium rounded-sm">0</span>
+                </button>
+
+                <button id="mobile-menu-btn" aria-label="Відкрити меню" class="lg:hidden text-espresso hover:text-terracotta p-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5h16.5M3.75 12h16.5M3.75 16.5h16.5" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Мобільне меню -->
+        <div id="mobile-menu" class="hidden lg:hidden mt-4 pt-6 pb-8 px-4 bg-paper/95 backdrop-blur-md craft-border rounded-sm shadow-lg">
+            <nav class="flex flex-col items-center space-y-5 text-xs uppercase tracking-editorial text-espresso">
+                <a href="#pro-nas" onclick="closeMobileMenu()" class="hover:text-terracotta">Про маркетплейс</a>
+                <a href="#katalog" onclick="closeMobileMenu()" class="hover:text-terracotta">Каталог</a>
+                <a href="#perevagy" onclick="closeMobileMenu()" class="hover:text-terracotta">Переваги</a>
+                <a href="#frantsiia" onclick="closeMobileMenu()" class="hover:text-terracotta">Ринок Франції та умови</a>
+                <a href="#zapyt" onclick="closeMobileMenu()" class="hover:text-terracotta">Запит пропозиції</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-linen pt-28 pb-20 px-6 lg:px-12">
+        <div class="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
+            
+            <div class="lg:col-span-7 text-center lg:text-left">
+                <div class="inline-flex items-center space-x-3 mb-6 reveal active">
+                    <span class="w-8 h-[1px] bg-terracotta"></span>
+                    <span class="text-[10px] sm:text-[11px] uppercase tracking-paris text-terracotta font-medium">
+                        Цифровий маркетплейс • Експорт до Франції
+                    </span>
+                </div>
+
+                <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-normal text-espresso leading-[1.08] mb-6 reveal active reveal-delay-1">
+                    Українська реміснича <span class="italic text-terracotta">кераміка</span> для парфумерії та дому.
+                </h1>
+
+                <p class="text-sm sm:text-base font-light text-clay-text leading-[1.85] max-w-2xl mx-auto lg:mx-0 mb-8 reveal active reveal-delay-2">
+                    <strong class="font-medium text-espresso">AURA TERRA</strong> — спеціалізований онлайн-маркетплейс, що об’єднує незалежні українські керамічні майстерні з французькими поціновувачами нішевих ароматів та парфумерними бутиками Парижа й Грасса.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10 text-left reveal active reveal-delay-2">
+                    <div class="p-4 bg-paper craft-border rounded-sm">
+                        <span class="block font-serif text-2xl text-terracotta font-medium">100%</span>
+                        <span class="text-[11px] text-clay-text font-light">Ручна робота майстрів України</span>
+                    </div>
+                    <div class="p-4 bg-paper craft-border rounded-sm">
+                        <span class="block font-serif text-2xl text-terracotta font-medium">5–9 днів</span>
+                        <span class="text-[11px] text-clay-text font-light">Доставка до Франції (EUR)</span>
+                    </div>
+                    <div class="p-4 bg-paper craft-border rounded-sm">
+                        <span class="block font-serif text-2xl text-terracotta font-medium">B2C & B2B</span>
+                        <span class="text-[11px] text-clay-text font-light">Приватні клієнти та бутики</span>
+                    </div>
+                </div>
+
+
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 reveal active reveal-delay-3">
+                    <a href="#katalog" class="btn-primary w-full sm:w-auto text-center px-9 py-4 text-[11px] uppercase tracking-editorial font-medium rounded-sm">
+                        Переглянути каталог
+                    </a>
+                    <a href="#zapyt" class="btn-outline w-full sm:w-auto text-center px-9 py-4 text-[11px] uppercase tracking-editorial rounded-sm">
+                        Запит пропозиції
+                    </a>
+                </div>
+            </div>
+
+            <!-- фото Hero -->
+            <div class="lg:col-span-5 reveal active reveal-delay-2">
+                <div class="p-3 craft-border bg-paper rounded-sm shadow-sm group">
+                    <div class="relative aspect-[4/5] bg-linen-warm overflow-hidden rounded-sm">
+
+
+                        <img src="images/hero.jpeg"
+                             alt="Український керамічний флакон ручної роботи AURA TERRA"
+                             class="w-full h-full object-cover object-center editorial-scale"
+                             onerror="handleImgError(this, 'ФОТО 1: HERO ФЛАКОН (4:5)')">
+
+                    </div>
+                    <div class="flex items-center justify-between pt-3 px-1 text-[10px] uppercase tracking-editorial text-clay-text">
+                        <span></span>
+                        <span class="text-terracotta font-medium">Handcrafted in UA</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ПРО МАРКЕТПЛЕЙС ТА ЦІННІСНА ПРОПОЗИЦІЯ -->
+    <section id="pro-nas" class="py-24 lg:py-32 px-6 lg:px-12 bg-linen-warm craft-border-t">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <div class="lg:col-span-6 reveal">
+                <span class="block text-[11px] uppercase tracking-paris text-terracotta mb-4">Бізнес-ідея та місія</span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-normal text-espresso leading-[1.15] mb-6">
+                    Мистецтво української глини у світі французької <span class="italic text-terracotta">парфумерії</span>.
+                </h2>
+                <p class="text-sm font-light text-espresso/85 leading-[1.9] mb-4">
+                    Франція — світова столиця високої парфумерії, де споживачі цінують автентичний тактильний досвід, екологічність та історію ремесла (<em>savoir-faire</em>).
+                </p>
+                <p class="text-sm font-light text-clay-text leading-[1.9] mb-8">
+                    <strong class="text-espresso font-medium">AURA TERRA</strong> відкриває локальним українським керамістам (Опішня, Косів, Львів, Київ) прямий доступ до європейського ринку. Ми беремо на себе кураторство, переклад французькою, прийом платежів у євро та митну логістику.
+                </p>
+
+                <div class="p-2.5 bg-paper craft-border rounded-sm group">
+                    <div class="aspect-[16/9] overflow-hidden bg-linen rounded-sm">
+
+                        <img src="images/workshop.jpeg"
+                             alt="Процес створення української кераміки на гончарному колі"
+                             class="w-full h-full object-cover object-center editorial-scale"
+                             onerror="handleImgError(this, 'ФОТО 8: МАЙСТЕРНЯ / РУКИ ГОНЧАРА')">
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-6 space-y-6 reveal reveal-delay-1">
+                <div class="p-8 bg-paper craft-border rounded-sm shadow-sm">
+                    <span class="text-[10px] uppercase tracking-paris text-terracotta font-medium block mb-3">Для французьких покупців (B2C)</span>
+                    <h3 class="font-serif text-3xl text-espresso mb-3">Унікальні об'єкти для ароматів</h3>
+                    <p class="text-xs sm:text-sm font-light text-clay-text leading-relaxed">
+                        Пориста кераміка природним чином поглинає та повільно віддає парфуми. Керамічні флакони, аромакамені й дифузори перетворюють ритуал нанесення аромату на елемент теплого інтер'єрного мистецтва.
+                    </p>
+                </div>
+                <div class="p-8 bg-paper craft-border rounded-sm shadow-sm">
+                    <span class="text-[10px] uppercase tracking-paris text-terracotta font-medium block mb-3">Для парфумерних бутиків (B2B)</span>
+                    <h3 class="font-serif text-3xl text-espresso mb-3">Лімітовані серії та пакування</h3>
+                    <p class="text-xs sm:text-sm font-light text-clay-text leading-relaxed">
+                        Нішеві бренди Парижа та Грасса можуть замовляти малі тиражі (від 15 шт.) керамічних флаконів, кришок та підставок під власні колекції з індивідуальним тисненням логотипу.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- КАТАЛОГ ТОВАРІВ ДЛЯ РИНКУ ФРАНЦІЇ -->
+    <section id="katalog" class="py-24 lg:py-32 px-6 lg:px-12 bg-linen craft-border-t">
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- Заголовок та фільтри -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-12 pb-8 craft-border-b reveal">
+                <div>
+                    <span class="block text-[11px] uppercase tracking-paris text-terracotta mb-3">Каталог маркетплейсу • Ціни в EUR</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-normal text-espresso">
+                        Реміснича кераміка <span class="italic text-terracotta">для парфумів</span>
+                    </h2>
+                </div>
+
+                <!-- Фільтр категорій -->
+                <div class="flex flex-wrap gap-2 mt-6 lg:mt-0">
+                    <button onclick="filterProducts('all', this)" class="filter-btn active px-4 py-2 text-[10px] uppercase tracking-editorial border border-espresso/25 rounded-sm transition-colors">
+                        Усі вироби
+                    </button>
+                    <button onclick="filterProducts('flakony', this)" class="filter-btn px-4 py-2 text-[10px] uppercase tracking-editorial border border-espresso/25 rounded-sm transition-colors">
+                        Флакони
+                    </button>
+                    <button onclick="filterProducts('dyfuzory', this)" class="filter-btn px-4 py-2 text-[10px] uppercase tracking-editorial border border-espresso/25 rounded-sm transition-colors">
+                        Дифузори та камені
+                    </button>
+                    <button onclick="filterProducts('aksesuary', this)" class="filter-btn px-4 py-2 text-[10px] uppercase tracking-editorial border border-espresso/25 rounded-sm transition-colors">
+                        Підставки та B2B
+                    </button>
+                </div>
+            </div>
+
+            <!-- Сітка товарів -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+
+        </div>
+    </section>
+
+    <!-- ПЕРЕВАГИ ПРОПОЗИЦІЇ -->
+    <section id="perevagy" class="py-24 lg:py-32 px-6 lg:px-12 bg-linen-warm craft-border-t">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="block text-[11px] uppercase tracking-paris text-terracotta mb-3">Чому обирають AURA TERRA</span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-normal text-espresso">
+                    Ключові <span class="italic text-terracotta">переваги</span> платформи
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="p-8 bg-paper craft-border rounded-sm reveal">
+                    <span class="font-serif text-3xl text-terracotta block mb-4">01</span>
+                    <h3 class="font-serif text-2xl text-espresso mb-3">Автентичне ремесло</h3>
+                    <p class="text-xs font-light text-clay-text leading-relaxed">
+                        Кожен виріб створюється вручну в перевірених українських майстернях із сертифікатом походження та підписом майстра.
+                    </p>
+                </div>
+                <div class="p-8 bg-paper craft-border rounded-sm reveal reveal-delay-1">
+                    <span class="font-serif text-3xl text-terracotta block mb-4">02</span>
+                    <h3 class="font-serif text-2xl text-espresso mb-3">Створено для ароматів</h3>
+                    <p class="text-xs font-light text-clay-text leading-relaxed">
+                        Спеціальний випал глини забезпечує герметичність флаконів та ідеальну пористість аромакаменів для тривалого звучання парфумів.
+                    </p>
+                </div>
+                <div class="p-8 bg-paper craft-border rounded-sm reveal reveal-delay-2">
+                    <span class="font-serif text-3xl text-terracotta block mb-4">03</span>
+                    <h3 class="font-serif text-2xl text-espresso mb-3">Екологічність (Eco)</h3>
+                    <p class="text-xs font-light text-clay-text leading-relaxed">
+                        Натуральна українська глина, безсвинцеві глазурі, багаторазові рефіл-флакони та біорозкладне подарункове пакування.
+                    </p>
+                </div>
+                <div class="p-8 bg-paper craft-border rounded-sm reveal reveal-delay-3">
+                    <span class="font-serif text-3xl text-terracotta block mb-4">04</span>
+                    <h3 class="font-serif text-2xl text-espresso mb-3">Готовий експорт у ЄС</h3>
+                    <p class="text-xs font-light text-clay-text leading-relaxed">
+                        Застрахована міжнародна доставка до дверей у Франції, прозоре митне оформлення та підтримка клієнтів французькою мовою.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- КРАЇНА ЦІЛЬОВОГО РИНКУ, МОВА ТА УМОВИ СПІВПРАЦІ -->
+    <section id="frantsiia" class="py-24 lg:py-32 px-6 lg:px-12 bg-linen craft-border-t">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-14 reveal">
+                <span class="block text-[11px] uppercase tracking-paris text-terracotta mb-3">Міжнародна економічна діяльність</span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-normal text-espresso">
+                    Цільовий ринок: <span class="italic text-terracotta">Франція</span> та умови співпраці
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Цільовий ринок -->
+                <div class="p-8 bg-paper craft-border rounded-sm shadow-sm reveal">
+                    <div class="flex items-center justify-between mb-6 pb-4 craft-border-b">
+                        <span class="text-[11px] uppercase tracking-paris text-terracotta font-medium">Цільовий ринок</span>
+                        <span class="text-xs text-clay-text">FR • ЄС</span>
+                    </div>
+                    <h3 class="font-serif text-2xl text-espresso mb-4">Франція (Париж, Грасс, Ліон)</h3>
+                    <ul class="space-y-3 text-xs font-light text-clay-text leading-relaxed">
+                        <li>• <strong class="text-espresso font-medium">Аудиторія B2C:</strong> поціновувачі ручної роботи, нішевої парфумерії та екологічного декору (25–55 років).</li>
+                        <li>• <strong class="text-espresso font-medium">Аудиторія B2B:</strong> незалежні парфумерні доми, концепт-стори та галереї декору у Франції.</li>
+                        <li>• <strong class="text-espresso font-medium">Валюта розрахунків:</strong> Євро (€ / EUR).</li>
+                    </ul>
+                </div>
+
+                <!-- Мови спілкування -->
+                <div class="p-8 bg-paper craft-border rounded-sm shadow-sm reveal reveal-delay-1">
+                    <div class="flex items-center justify-between mb-6 pb-4 craft-border-b">
+                        <span class="text-[11px] uppercase tracking-paris text-terracotta font-medium">Комунікація</span>
+                        <span class="text-xs text-clay-text">FR / EN / UA</span>
+                    </div>
+                    <h3 class="font-serif text-2xl text-espresso mb-4">Мови обслуговування клієнтів</h3>
+                    <ul class="space-y-3 text-xs font-light text-clay-text leading-relaxed">
+                        <li>• <strong class="text-espresso font-medium">Французька (Français):</strong> основна мова спілкування з покупцями та бутиками у Франції, супровідні листівки й інвойси.</li>
+                        <li>• <strong class="text-espresso font-medium">Англійська (English):</strong> міжнародні B2B-перемовини, контракти та логістична документація.</li>
+                        <li>• <strong class="text-espresso font-medium">Українська:</strong> координація з ремісниками та українською діаспорою.</li>
+                    </ul>
+                </div>
+
+                <!-- Умови співпраці -->
+                <div class="p-8 bg-paper craft-border rounded-sm shadow-sm reveal reveal-delay-2">
+                    <div class="flex items-center justify-between mb-6 pb-4 craft-border-b">
+                        <span class="text-[11px] uppercase tracking-paris text-terracotta font-medium">Логістика та оплата</span>
+                        <span class="text-xs text-clay-text">DDP / DAP</span>
+                    </div>
+                    <h3 class="font-serif text-2xl text-espresso mb-4">Умови доставки та оплати</h3>
+                    <ul class="space-y-3 text-xs font-light text-clay-text leading-relaxed">
+                        <li>• <strong class="text-espresso font-medium">Доставка:</strong> DHL Express, Nova Post Global, Colissimo (5–9 робочих днів). Безкоштовна доставка від 200 €.</li>
+                        <li>• <strong class="text-espresso font-medium">Оплата:</strong> банківські картки (Stripe, Apple Pay), SEPA-переказ у EUR для B2B-партнерів.</li>
+                        <li>• <strong class="text-espresso font-medium">Гарантія:</strong> посилене протиударне пакування та 100% страхування крихких виробів у дорозі.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ЗАПИТ ПРОПОЗИЦІЇ / ЗАМОВЛЕННЯ / ЗВ'ЯЗОК -->
+    <section id="zapyt" class="py-24 lg:py-32 px-6 lg:px-12 bg-linen-warm craft-border-t">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12 reveal">
+                <span class="block text-[11px] uppercase tracking-paris text-terracotta mb-3">Зворотний зв'язок та партнерство</span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-normal text-espresso mb-4">
+                    Надіслати <span class="italic text-terracotta">запит пропозиції</span>
+                </h2>
+                <p class="text-xs sm:text-sm font-light text-clay-text max-w-xl mx-auto leading-relaxed">
+                    Бажаєте замовити індивідуальний керамічний флакон, отримати оптовий прайс-лист для бутика у Франції або підключити свою українську майстерню до маркетплейсу? Залиште заявку — ми відповімо протягом 24 годин.
+                </p>
+            </div>
+
+            <div class="p-8 sm:p-12 bg-paper craft-border rounded-sm shadow-sm reveal reveal-delay-1">
+                <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="client-name" class="block text-[10px] uppercase tracking-editorial text-espresso font-medium mb-2">Ваше ім'я / Назва компанії *</label>
+                            <input type="text" id="client-name" required placeholder="Наприклад: Софія або Maison Parfum Paris"
+                                   class="w-full bg-linen/50 border border-espresso/20 px-4 py-3.5 text-xs text-espresso placeholder-clay-text/60 focus:outline-none focus:border-terracotta rounded-sm">
+                        </div>
+                        <div>
+                            <label for="client-email" class="block text-[10px] uppercase tracking-editorial text-espresso font-medium mb-2">Електронна пошта *</label>
+                            <input type="email" id="client-email" required placeholder="name@example.com"
+                                   class="w-full bg-linen/50 border border-espresso/20 px-4 py-3.5 text-xs text-espresso placeholder-clay-text/60 focus:outline-none focus:border-terracotta rounded-sm">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="request-type" class="block text-[10px] uppercase tracking-editorial text-espresso font-medium mb-2">Тип звернення</label>
+                            <select id="request-type" class="w-full bg-linen/50 border border-espresso/20 px-4 py-3.5 text-xs text-espresso focus:outline-none focus:border-terracotta rounded-sm">
+                                <option value="b2c">Індивідуальне замовлення (доставка у Францію)</option>
+                                <option value="b2b">Запит B2B-пропозиції для парфумерного бутика</option>
+                                <option value="artisan">Приєднатися як український кераміст</option>
+                                <option value="consult">Консультація щодо доставки та оплати</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="comm-lang" class="block text-[10px] uppercase tracking-editorial text-espresso font-medium mb-2">Бажана мова спілкування</label>
+                            <select id="comm-lang" class="w-full bg-linen/50 border border-espresso/20 px-4 py-3.5 text-xs text-espresso focus:outline-none focus:border-terracotta rounded-sm">
+                                <option value="Українська">Українська</option>
+                                <option value="Французька (Français)">Французька (Français)</option>
+                                <option value="Англійська (English)">Англійська (English)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="client-message" class="block text-[10px] uppercase tracking-editorial text-espresso font-medium mb-2">Деталі запиту або замовлення *</label>
+                        <textarea id="client-message" rows="4" required placeholder="Вкажіть цікаві моделі кераміки, орієнтовну кількість або місто доставки у Франції..."
+                                  class="w-full bg-linen/50 border border-espresso/20 px-4 py-3.5 text-xs text-espresso placeholder-clay-text/60 focus:outline-none focus:border-terracotta rounded-sm"></textarea>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+                        <span class="text-[11px] font-light text-clay-text">Відповідаємо у будні з 09:00 до 19:00 (CET)</span>
+                        <button type="submit" class="btn-primary w-full sm:w-auto px-10 py-4 text-[11px] uppercase tracking-editorial font-medium rounded-sm">
+                            Надіслати запит
+                        </button>
+                    </div>
+
+                    <div id="contact-feedback" class="hidden p-4 bg-linen craft-border text-xs text-terracotta font-medium text-center rounded-sm"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ФУТЕР -->
+    <footer class="pt-16 pb-10 px-6 lg:px-12 bg-espresso text-linen">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-linen/15 text-center md:text-left">
+                <div>
+                    <span class="font-serif text-3xl tracking-editorial text-linen block">AURA TERRA</span>
+                    <span class="text-[9px] uppercase tracking-paris text-brass block mt-1 mb-4">УКРАЇНА • ФРАНЦІЯ</span>
+                    <p class="text-xs font-light text-linen/70 leading-relaxed max-w-xs mx-auto md:mx-0">
+                        Цифровий маркетплейс української ремісничої кераміки для парфумерії та інтер'єрних ароматів.
+                    </p>
+                </div>
+
+                <div class="flex flex-col items-center space-y-3 text-[11px] uppercase tracking-editorial text-linen/75">
+                    <span class="text-brass mb-1">Навігація</span>
+                    <a href="#pro-nas" class="hover:text-linen transition-colors">Про маркетплейс</a>
+                    <a href="#katalog" class="hover:text-linen transition-colors">Каталог виробів</a>
+                    <a href="#frantsiia" class="hover:text-linen transition-colors">Умови співпраці (Франція)</a>
+                    <a href="#zapyt" class="hover:text-linen transition-colors">Запит пропозиції</a>
+                </div>
+
+                <div class="md:text-right space-y-2 text-xs font-light text-linen/75">
+                    <span class="block text-[11px] uppercase tracking-editorial text-brass mb-3">Контакти експортного відділу</span>
+                    <p>Київ (Україна) • Париж (Франція)</p>
+                    <p>Email: export@auraterra-craft.com</p>
+                    <p>Мови підтримки: FR • EN • UA</p>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-light text-linen/50">
+                <p>© Валерія Горкуша, 2026 • Навчальний демонстраційний сайт • export@auraterra-craft.com</p>
+                <p>Міжнародний бізнес-проєкт • Варіант 8 (Україна → Франція)</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- DRAWER -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <div onclick="closeCart()" class="absolute inset-0 bg-espresso/50 backdrop-blur-sm"></div>
+        <aside class="absolute top-0 right-0 h-full w-full max-w-md bg-paper border-l border-espresso/15 flex flex-col shadow-2xl">
+            <div class="p-6 sm:p-8 craft-border-b flex items-center justify-between">
+                <div>
+                    <h3 class="font-serif text-2xl text-espresso font-normal">Ваш кошик</h3>
+                    <p class="text-[10px] uppercase tracking-paris text-terracotta mt-1">Доставка у Францію (EUR)</p>
+                </div>
+                <button onclick="closeCart()" aria-label="Закрити кошик" class="text-clay-text hover:text-espresso p-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <div id="cart-items" class="flex-1 overflow-y-auto p-6 sm:p-8 space-y-6"></div>
+
+            <div class="p-6 sm:p-8 craft-border-t bg-linen-warm/70">
+                <div class="flex justify-between items-baseline mb-2">
+                    <span class="text-xs uppercase tracking-editorial text-clay-text">Разом до сплати</span>
+                    <span id="cart-total" class="font-serif text-3xl text-espresso font-medium">0 €</span>
+                </div>
+                <p id="shipping-note" class="text-[11px] font-light text-clay-text mb-5">Безкоштовна доставка у Францію від 200 €</p>
+                <button onclick="checkoutOrder()" class="w-full btn-primary py-4 text-[11px] uppercase tracking-editorial font-medium rounded-sm">
+                    Оформити замовлення
+                </button>
+                <p id="checkout-feedback" class="hidden text-xs text-terracotta text-center mt-4 font-medium"></p>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ПОВІДОМЛЕННЯ TOAST -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-500 bg-espresso text-linen px-6 py-4 shadow-xl rounded-sm">
+        <p id="toast-text" class="text-xs tracking-wider font-light"></p>
+    </div>
+
+    <!--JAVASCRIPT-->
+    <script>
+        // 1. КАТАЛОГ ВИРОБІВ
+        const products = [
+            {
+                id: 'opishnia-flakon',
+                category: 'flakony',
+                name: 'Флакон «Опішня Нуар»',
+                workshop: 'Майстерня Опішні • Полтавщина',
+                volume: '100 мл • Чорнодимлена кераміка',
+                price: 145,
+                description: 'Багаторазовий керамічний флакон ручного ліплення з герметичним золотим атомайзером. Захищає нішеві парфуми від світла та зберігає стабільність ефірних олій.',
+                image: 'images/t1.jpeg',
+                placeholderLabel: 'ФОТО 2: ОПІШНЯ НУАР'
+            },
+            {
+                id: 'lviv-diffuser',
+                category: 'dyfuzory',
+                name: 'Аромадифузор «Львівський Оксамит»',
+                workshop: 'Lviv Clay Studio • Львів',
+                volume: '250 мл • Шамотна глина, глазур бургунді',
+                price: 110,
+                description: 'Текстурний керамічний дифузор для дому та бутиків. Комплектується чорними ротанговими паличками та подарунковою коробкою з французьким описом.',
+                image: 'images/t2.jpeg',
+                placeholderLabel: 'ФОТО 3: ЛЬВІВСЬКИЙ ОКСАМИТ'
+            },
+            {
+                id: 'kosiv-stone',
+                category: 'dyfuzory',
+                name: 'Аромакамінь «Карпатський Шлейф»',
+                workshop: 'Косівська кераміка • Прикарпаття',
+                volume: 'Набір 2 шт. • Пориста біла глина',
+                price: 48,
+                description: 'Неглазуровані керамічні медальйони з тонким рельєфом для нанесення 2–3 крапель улюблених парфумів. Ідеально для гардеробу, валізи або салону авто.',
+                image: 'images/t3.jpeg',
+                placeholderLabel: 'ФОТО 4: КАРПАТСЬКИЙ ШЛЕЙФ'
+            },
+            {
+                id: 'kyiv-flakon-gold',
+                category: 'flakony',
+                name: 'Флакон «Київське Золото»',
+                workshop: 'Kyiv Atelier • Київ',
+                volume: '50 мл • Порцеляна та позолота 24K',
+                price: 165,
+                description: 'Скульптурний міні-флакон із ручним нанесенням матового золота. Створений для колекціонерів високої парфумерії у Франції.',
+                image: 'images/t4.jpeg',
+                placeholderLabel: 'ФОТО 5: КИЇВСЬКЕ ЗОЛОТО'
+            },
+            {
+                id: 'tray-pedestal',
+                category: 'aksesuary',
+                name: 'Підставка під парфуми «Терра»',
+                workshop: 'Podil Ceramics • Київ',
+                volume: '24 × 14 см • Матова теракота',
+                price: 85,
+                description: 'Архітектурний керамічний п’єдестал для естетичної експозиції 3–4 флаконів парфумів на туалетному столику або у вітрині бутика.',
+                image: 'images/t5.jpeg',
+                placeholderLabel: 'ФОТО 6: ПІДСТАВКА ТЕРРА'
+            },
+            {
+                id: 'b2b-grasse-set',
+                category: 'aksesuary',
+                name: 'Парфумерний сет «Grasse × Ukraine»',
+                workshop: 'Колективна лінія AURA TERRA',
+                volume: '3 флакони + аромакамінь • B2B / Подарунок',
+                price: 290,
+                description: 'Преміальний презентаційний набір керамічних флаконів різної форми. Доступне індивідуальне брендування для французьких парфумерних домів.',
+                image: 'images/t6.jpeg',
+                placeholderLabel: 'ФОТО 7: СЕТ GRASSE x UKRAINE'
+            }
+        ];
+
+
+        // 2. РЕНДЕРИНГ КАТАЛОГУ ТА ФІЛЬТРАЦІЯ
+        function renderProducts(category = 'all') {
+            const grid = document.getElementById('product-grid');
+            const filtered = category === 'all' ? products : products.filter(p => p.category === category);
+
+            grid.innerHTML = filtered.map(p => `
+                <article class="flex flex-col bg-paper craft-border rounded-sm overflow-hidden group shadow-sm hover:shadow-md transition-shadow duration-500">
+                    <!-- Фото виробу -->
+                    <div class="relative aspect-[4/3] bg-linen-warm overflow-hidden">
+                        <img src="${p.image}"
+                             alt="${p.name}"
+                             class="w-full h-full object-cover object-center editorial-scale"
+                             onerror="handleImgError(this, '${p.placeholderLabel}')">
+                        <span class="absolute top-3 left-3 text-[9px] uppercase tracking-editorial bg-paper/90 backdrop-blur-sm text-espresso px-3 py-1 border border-espresso/10 rounded-sm">
+                            ${p.workshop}
+                        </span>
+                    </div>
+
+                    <!-- Опис та ціна -->
+                    <div class="p-6 flex-1 flex flex-col">
+                        <span class="text-[10px] uppercase tracking-editorial text-terracotta mb-1.5">${p.volume}</span>
+                        <h3 class="font-serif text-2xl font-medium text-espresso mb-2">${p.name}</h3>
+                        <p class="text-xs font-light text-clay-text leading-relaxed mb-6 flex-1">${p.description}</p>
+
+                        <div class="flex items-center justify-between pt-4 border-t border-espresso/10">
+                            <span class="font-serif text-2xl text-espresso font-medium">${p.price} €</span>
+                            <button onclick="addToCart('${p.id}')" class="btn-outline px-5 py-2.5 text-[10px] uppercase tracking-editorial rounded-sm">
+                                У кошик
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function filterProducts(category, btnEl) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btnEl.classList.add('active');
+            renderProducts(category);
+        }
+
+        // 3. ЛОГІКА КОШИКА (EUR)
+        let cart = [];
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            updateCartUI();
+            showToast(`Додано «${product.name}» у кошик`);
+        }
+
+        function updateQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const countEl = document.getElementById('cart-count');
+            const itemsEl = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+            const shippingEl = document.getElementById('shipping-note');
+            const feedbackEl = document.getElementById('checkout-feedback');
+            feedbackEl.classList.add('hidden');
+
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            countEl.textContent = totalQty;
+            totalEl.textContent = `${totalPrice} €`;
+
+            if (totalPrice >= 200) {
+                shippingEl.textContent = '✓ Ви отримали безкоштовну доставку у Францію (DHL Express)';
+                shippingEl.className = 'text-[11px] font-medium text-terracotta mb-5';
+            } else if (totalPrice > 0) {
+                shippingEl.textContent = `Додайте ще на ${200 - totalPrice} € для безкоштовної доставки у Францію`;
+                shippingEl.className = 'text-[11px] font-light text-clay-text mb-5';
+            } else {
+                shippingEl.textContent = 'Безкоштовна доставка у Францію від 200 €';
+                shippingEl.className = 'text-[11px] font-light text-clay-text mb-5';
+            }
+
+            if (cart.length === 0) {
+                itemsEl.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <p class="font-serif text-2xl italic text-clay-text mb-2">Ваш кошик порожній</p>
+                        <p class="text-xs font-light text-clay-text/80">Оберіть керамічні вироби з каталогу для доставки у Францію.</p>
+                    </div>`;
+                return;
+            }
+
+            itemsEl.innerHTML = cart.map((item, idx) => `
+                <div class="flex items-start gap-4 pb-5 craft-border-b">
+                    <div class="w-16 h-16 shrink-0 bg-linen-warm rounded-sm overflow-hidden border border-espresso/10">
+                        <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover" onerror="handleImgError(this, '${item.placeholderLabel}')">
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex items-start justify-between gap-2">
+                            <h4 class="font-serif text-lg text-espresso leading-tight">${item.name}</h4>
+                            <button onclick="removeFromCart(${idx})" class="text-[10px] uppercase tracking-wider text-clay-text hover:text-terracotta">
+                                Видалити
+                            </button>
+                        </div>
+                        <p class="text-xs text-terracotta mt-1">${item.price} € × ${item.qty} = <strong>${item.price * item.qty} €</strong></p>
+                        <div class="flex items-center space-x-2 mt-2.5">
+                            <button onclick="updateQty(${idx}, -1)" class="w-6 h-6 border border-espresso/25 text-xs text-espresso hover:border-terracotta">-</button>
+                            <span class="text-xs text-espresso px-1">${item.qty}</span>
+                            <button onclick="updateQty(${idx}, 1)" class="w-6 h-6 border border-espresso/25 text-xs text-espresso hover:border-terracotta">+</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openCart() {
+            document.getElementById('cart-drawer').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCart() {
+            document.getElementById('cart-drawer').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function checkoutOrder() {
+            const feedbackEl = document.getElementById('checkout-feedback');
+            if (cart.length === 0) {
+                feedbackEl.textContent = 'Спочатку додайте вироби до кошика.';
+                feedbackEl.classList.remove('hidden');
+                return;
+            }
+            cart = [];
+            updateCartUI();
+            feedbackEl.textContent = 'Дякуємо! Замовлення зареєстровано. Менеджер зв’яжеться з вами для підтвердження доставки у Францію.';
+            feedbackEl.classList.remove('hidden');
+        }
+
+        // 4. ФОРМА ЗАПИТУ ПРОПОЗИЦІЇ
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('client-name').value.trim();
+            const lang = document.getElementById('comm-lang').value;
+            const feedback = document.getElementById('contact-feedback');
+
+            feedback.textContent = `Дякуємо, ${name}! Ваш запит успішно надіслано. Ми підготуємо комерційну пропозицію та зв'яжемося з вами обраною мовою (${lang}).`;
+            feedback.classList.remove('hidden');
+            e.target.reset();
+        }
+
+        // 5. TOAST-ПОВІДОМЛЕННЯ
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // 6. МОБІЛЬНЕ МЕНЮ, СКРОЛ ТА АНІМАЦІЇ
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        function closeMobileMenu() { mobileMenu.classList.add('hidden'); }
+
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 40) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts('all');
+            updateCartUI();
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
